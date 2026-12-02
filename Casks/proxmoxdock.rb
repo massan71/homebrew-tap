@@ -1,6 +1,6 @@
 cask "proxmoxdock" do
-  version "1.7"
-  sha256 "5ee9b3e933430b4df346bbcfa1ec4f1925fdb6840c336ddd7f84200b0b6b7aa2"
+  version "1.8"
+  sha256 "2dc7cac55c35063c4caa8754621163d3b986cf96c9861ef435e4dd9d7c9a84c7"
 
   url "https://github.com/massan71/ProxmoxDock/releases/download/v#{version}/ProxmoxDock-#{version}.zip"
   name "ProxmoxDock"
