@@ -1,8 +1,8 @@
 cask "tabmaster5150" do
-  version "0.2.0"
-  sha256 "447bf5ca2287c1ad2ed03bbc00f72d4c4926952125ff052e35e1454a4caa8f32"
+  version "0.3.0"
+  sha256 "32dd5ee7114ebbf01a171e8d3b0e28a63977222eb83da1bc2a7333379248b9f1"
 
-  url "https://github.com/massan71/Tabmaster5150/releases/download/v#{version}/TabMaster5150-#{version}-arm64.zip"
+  url "https://github.com/massan71/Tabmaster5150/releases/download/v#{version}/TabMaster5150-#{version}.zip"
   name "TabMaster5150"
   desc "Guitar tab and sheet music reader (Guitar Pro, MusicXML, MIDI, ASCII tabs)"
   homepage "https://github.com/massan71/Tabmaster5150"
@@ -12,8 +12,7 @@ cask "tabmaster5150" do
     strategy :github_latest
   end
 
-  depends_on arch: :arm64
-  depends_on macos: ">= :monterey"
+  depends_on macos: :sonoma
 
   app "TabMaster5150.app"
 
@@ -31,8 +30,8 @@ cask "tabmaster5150" do
 
   uninstall quit: "net.sangalli.tabmaster5150"
 
-  # The Claude API key is encrypted with a key kept in the login Keychain
-  # ("TabMaster5150 Safe Storage"), which zap does not remove.
+  # The Claude API key is kept in the login Keychain (service "TabMaster5150"),
+  # which zap does not remove.
   zap trash: [
     "~/Downloads/TabMaster5150",
     "~/Library/Application Support/TabMaster5150",
