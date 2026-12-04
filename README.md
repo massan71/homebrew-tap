@@ -82,3 +82,19 @@ PowaBar is signed with its own certificate (not an Apple Developer ID) and is no
 ## Releasing a new PowaBar version
 
 `scripts/release.sh` in the PowaBar repository updates `Casks/powabar.rb` here (version and `sha256`), commits and pushes it after publishing the GitHub release, as long as this repository is checked out next to it.
+
+## TabMaster5150
+
+[TabMaster5150](https://github.com/massan71/Tabmaster5150) reads guitar tabs and sheet music: Guitar Pro 3-8, MusicXML, MIDI, ASCII tabs, ChordPro and PDF, with playback, a theory panel in Italian and English notation, tuner, setlists and stage mode (Apple silicon, macOS 12 or later). A tribute to Eddie Van Halen, not affiliated with Fender or EVH.
+
+```bash
+brew install --cask massan71/tap/tabmaster5150
+```
+
+Update with `brew upgrade --cask tabmaster5150`, remove with `brew uninstall --cask tabmaster5150` (`--zap` also removes the library and settings; the key that encrypts a saved Claude API key stays in the Keychain under "TabMaster5150 Safe Storage").
+
+TabMaster5150 has no Apple Developer ID and is not notarized; the cask signs it locally (ad-hoc) after installing and removes the quarantine flag.
+
+## Releasing a new TabMaster5150 version
+
+`scripts/release.sh` in the Tabmaster5150 repository builds and ad-hoc signs the app, publishes the GitHub release and updates `Casks/tabmaster5150.rb` here, as long as this repository is checked out next to it or in `~/homebrew-tap`.
