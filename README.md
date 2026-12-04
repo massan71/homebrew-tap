@@ -49,6 +49,18 @@ Update with `brew upgrade --cask proxmoxdock`, remove with `brew uninstall --cas
 
 ProxmoxDock is ad-hoc signed and not notarized by Apple; like the other casks here, it removes the quarantine flag after installing.
 
+## PowaBar
+
+[PowaBar](https://github.com/massan71/PowaBar) is an Arc-style sidebar for any macOS browser: spaces, folders and links, your open tabs, a command panel, Claude and an MCP server. It attaches to the browser window and matches its toolbar colour (universal: Apple silicon and Intel, macOS 14 or later).
+
+```bash
+brew install --cask massan71/tap/powabar
+```
+
+Update with `brew upgrade --cask powabar`, remove with `brew uninstall --cask powabar` (`--zap` also removes your library and settings; an Anthropic API key stays in the Keychain under "PowaBar").
+
+PowaBar is signed with its own certificate (not an Apple Developer ID) and is not notarized; like the other casks here, it removes the quarantine flag after installing.
+
 ## Releasing a new IsoQuik version
 
 1. Publish the release and its `IsoQuik-<version>.dmg` in the IsoQuik repository.
@@ -66,3 +78,7 @@ ProxmoxDock is ad-hoc signed and not notarized by Apple; like the other casks he
 ## Releasing a new ProxmoxDock version
 
 `scripts/release.sh` in the ProxmoxDock repository updates `Casks/proxmoxdock.rb` here (version and `sha256`), commits and pushes it after publishing the GitHub release, as long as this repository is checked out next to it.
+
+## Releasing a new PowaBar version
+
+`scripts/release.sh` in the PowaBar repository updates `Casks/powabar.rb` here (version and `sha256`), commits and pushes it after publishing the GitHub release, as long as this repository is checked out next to it.
