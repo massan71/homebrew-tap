@@ -83,6 +83,22 @@ PowaBar is signed with its own certificate (not an Apple Developer ID) and is no
 
 `scripts/release.sh` in the PowaBar repository updates `Casks/powabar.rb` here (version and `sha256`), commits and pushes it after publishing the GitHub release, as long as this repository is checked out next to it.
 
+## Bettercap per macOS
+
+[Bettercap per macOS](https://github.com/massan71/bettercap-mac) is a native SwiftUI interface for [bettercap](https://github.com/bettercap/bettercap) by @evilsocket: dashboard, LAN hosts, WiFi radar, Bluetooth LE, modules, live events, sniffer and console (universal: Apple silicon and Intel, macOS 14 or later). Installing it also installs the `bettercap` formula and its dependencies.
+
+```bash
+brew install --cask massan71/tap/bettercap-mac
+```
+
+Update with `brew upgrade --cask bettercap-mac`, remove with `brew uninstall --cask bettercap-mac` (`--zap` also removes its settings and logs; a saved connection password stays in the Keychain under "net.sangalli.BettercapMac").
+
+Bettercap per macOS is ad-hoc signed and not notarized by Apple; like the other casks here, it removes the quarantine flag after installing.
+
+## Releasing a new Bettercap per macOS version
+
+`Scripts/release.sh` in the bettercap-mac repository builds the app, publishes the GitHub release and updates `Casks/bettercap-mac.rb` here, as long as this repository is checked out next to it or in `~/homebrew-tap`.
+
 ## TabMaster5150
 
 [TabMaster5150](https://github.com/massan71/Tabmaster5150) reads guitar tabs and sheet music: Guitar Pro 3-8, MusicXML, MIDI, ASCII tabs, ChordPro and PDF, with playback, a theory panel in Italian and English notation, tuner, setlists and stage mode (Apple silicon, macOS 12 or later). A tribute to Eddie Van Halen, not affiliated with Fender or EVH.
