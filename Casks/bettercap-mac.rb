@@ -1,6 +1,6 @@
 cask "bettercap-mac" do
-  version "1.0.1"
-  sha256 "8bad02b7c45f9441e9d7c361b6b7f5a064cd12e681286850ec70d06aae895ad9"
+  version "1.1.0"
+  sha256 "760f6c1e8f37aa09fdba76c41e9e072198f8b172116587437c959af799fe9777"
 
   url "https://github.com/massan71/bettercap-mac/releases/download/v#{version}/Bettercap-#{version}.zip"
   name "Bettercap per macOS"
