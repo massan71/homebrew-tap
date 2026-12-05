@@ -12,6 +12,7 @@ cask "bettercap-mac" do
     strategy :github_latest
   end
 
+  auto_updates true
   depends_on formula: "bettercap"
   depends_on macos: :sonoma
 
@@ -25,10 +26,19 @@ cask "bettercap-mac" do
         must_succeed: false
   end
 
-  uninstall quit: "net.sangalli.BettercapMac"
+  uninstall launchctl: "net.sangalli.BettercapMac.helper",
+            quit:      "net.sangalli.BettercapMac",
+            delete:    [
+              "/Library/Application Support/BettercapMac",
+              "/Library/LaunchDaemons/net.sangalli.BettercapMac.helper.plist",
+              "/Library/PrivilegedHelperTools/net.sangalli.BettercapMac.helper",
+            ]
 
   zap trash: [
+    "/var/log/net.sangalli.BettercapMac.helper.log",
     "~/Library/Application Support/BettercapMac",
+    "~/Library/Caches/net.sangalli.BettercapMac",
+    "~/Library/HTTPStorages/net.sangalli.BettercapMac",
     "~/Library/Preferences/net.sangalli.BettercapMac.plist",
   ]
 
@@ -36,6 +46,10 @@ cask "bettercap-mac" do
     Use bettercap only on networks you own or are explicitly authorized to test.
 
     The app finds the bettercap formula in #{HOMEBREW_PREFIX}/bin/bettercap and
-    starts it as root through the macOS administrator password prompt.
+    starts it as root through the macOS administrator password prompt. To be asked
+    only once, install the privileged helper from Settings > Helper.
+
+    Known issue in bettercap 2.42.0: modules such as syn.scan and arp.spoof can fail
+    with "No Such Device" on macOS. The app works around it for net.sniff.
   EOS
 end

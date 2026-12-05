@@ -85,19 +85,19 @@ PowaBar is signed with its own certificate (not an Apple Developer ID) and is no
 
 ## Bettercap per macOS
 
-[Bettercap per macOS](https://github.com/massan71/bettercap-mac) is a native SwiftUI interface for [bettercap](https://github.com/bettercap/bettercap) by @evilsocket: dashboard, LAN hosts, WiFi radar, Bluetooth LE, modules, live events, sniffer and console (universal: Apple silicon and Intel, macOS 14 or later). Installing it also installs the `bettercap` formula and its dependencies.
+[Bettercap per macOS](https://github.com/massan71/bettercap-mac) is a native SwiftUI interface for [bettercap](https://github.com/bettercap/bettercap) by @evilsocket: dashboard, LAN hosts, WiFi radar, Bluetooth LE, modules, live events, sniffer, caplets and console, with a menu bar icon, notifications for new hosts, CSV/JSON export, per-network profiles and an optional privileged helper so the admin password is asked only once (universal: Apple silicon and Intel, macOS 14 or later). Installing it also installs the `bettercap` formula and its dependencies.
 
 ```bash
 brew install --cask massan71/tap/bettercap-mac
 ```
 
-Update with `brew upgrade --cask bettercap-mac`, remove with `brew uninstall --cask bettercap-mac` (`--zap` also removes its settings and logs; a saved connection password stays in the Keychain under "net.sangalli.BettercapMac").
+The app updates itself (Sparkle), or update with `brew upgrade --cask bettercap-mac`. Remove with `brew uninstall --cask bettercap-mac` (this also removes the privileged helper; `--zap` also removes its settings and logs; a saved connection password stays in the Keychain under "net.sangalli.BettercapMac").
 
 Bettercap per macOS is ad-hoc signed and not notarized by Apple; like the other casks here, it removes the quarantine flag after installing.
 
 ## Releasing a new Bettercap per macOS version
 
-`Scripts/release.sh` in the bettercap-mac repository builds the app, publishes the GitHub release and updates `Casks/bettercap-mac.rb` here, as long as this repository is checked out next to it or in `~/homebrew-tap`.
+`Scripts/release.sh` in the bettercap-mac repository builds the app, publishes the GitHub release, signs and publishes the Sparkle appcast and updates `Casks/bettercap-mac.rb` here, as long as this repository is checked out next to it or in `~/homebrew-tap`.
 
 ## TabMaster5150
 
