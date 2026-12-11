@@ -1,6 +1,6 @@
 cask "subnetscout" do
-  version "0.8.0"
-  sha256 "ef1977fecbb7d1786fd42618f12eb8d35c357626c75a36c1fc4955e607e24276"
+  version "0.9.0"
+  sha256 "7fa17ca2c010b7c28c26a7b8bb5b35725b260d4d0ce5c1ec8fa061ee33baafbe"
 
   url "https://github.com/massan71/SubnetScout/releases/download/v#{version}/SubnetScout-#{version}.zip"
   name "SubnetScout"
