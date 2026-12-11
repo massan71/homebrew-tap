@@ -1,6 +1,6 @@
 cask "firewalladock" do
-  version "1.7"
-  sha256 "8cb3f5c722bfa9f0c8ca5fe4062ff74d96a49452abaf2933448b3099668fa91b"
+  version "1.8"
+  sha256 "4618add99231d2f4114dfc0be53ff981a63e8fe29b590d6ce03e2fc64fe795ba"
 
   url "https://github.com/massan71/FirewallaDock/releases/download/v#{version}/FirewallaDock-#{version}.zip"
   name "FirewallaDock"
