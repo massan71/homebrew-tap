@@ -1,6 +1,6 @@
 cask "tabmaster5150" do
-  version "0.4.0"
-  sha256 "d3714ad2b1423f1e25813cc7a350b7de714f1506f354ad1f8b330cb78ce479de"
+  version "0.4.1"
+  sha256 "b0e330b450b4aab6dd03f11a941dcbf447e5d2f1b55c35762b612d26924bd3f7"
 
   url "https://github.com/massan71/Tabmaster5150/releases/download/v#{version}/TabMaster5150-#{version}.zip"
   name "TabMaster5150"
