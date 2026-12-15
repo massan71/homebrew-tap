@@ -1,6 +1,6 @@
 cask "omadadock" do
-  version "1.0"
-  sha256 "a2ed3e54d410bcfa8d4da26bd83632fc7d70c28b688c3e02e7195edb5474e686"
+  version "1.1"
+  sha256 "aceae7867d2bb7e0f0214e413a951b7004a9c648726acccaf17caf5cbb119bea"
 
   url "https://github.com/massan71/OmadaDock/releases/download/v#{version}/OmadaDock-#{version}.zip"
   name "OmadaDock"
