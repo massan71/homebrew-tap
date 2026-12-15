@@ -114,3 +114,19 @@ TabMaster5150 has no Apple Developer ID and is not notarized; the cask signs it 
 ## Releasing a new TabMaster5150 version
 
 `scripts/release.sh` in the Tabmaster5150 repository builds and ad-hoc signs the app, publishes the GitHub release and updates `Casks/tabmaster5150.rb` here, as long as this repository is checked out next to it or in `~/homebrew-tap`.
+
+## OmadaDock
+
+[OmadaDock](https://github.com/massan71/OmadaDock) monitors a TP-Link Omada network from the menu bar: devices and clients, security checks (firmware, client vendors, new devices, Wi-Fi configuration), Red Pill threat intelligence and AI analysis with Ollama (universal: Apple silicon and Intel, macOS 14 or later).
+
+```bash
+brew install --cask massan71/tap/omadadock
+```
+
+Update with `brew upgrade --cask omadadock`, remove with `brew uninstall --cask omadadock` (`--zap` also removes its settings, client history and log; the controller password and the Ollama API key stay in the Keychain under "OmadaDock").
+
+OmadaDock is ad-hoc signed and not notarized by Apple; like the other casks here, it removes the quarantine flag after installing. On first launch, allow Local Network access so it can reach the controller.
+
+## Releasing a new OmadaDock version
+
+`scripts/release.sh` in the OmadaDock repository updates `Casks/omadadock.rb` here (version and `sha256`), commits and pushes it after publishing the GitHub release, as long as this repository is checked out next to it. To do it by hand: update `version` and `sha256` (`shasum -a 256 OmadaDock-<version>.zip`), then `brew audit --cask --online massan71/tap/omadadock && brew style massan71/tap`.
