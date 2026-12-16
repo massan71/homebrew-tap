@@ -61,6 +61,18 @@ Update with `brew upgrade --cask powabar`, remove with `brew uninstall --cask po
 
 PowaBar is signed with its own certificate (not an Apple Developer ID) and is not notarized; like the other casks here, it removes the quarantine flag after installing.
 
+## AnonSurf
+
+[AnonSurf](https://github.com/massan71/anonsurf-mac) routes your Mac's traffic through Tor, with a pf kill switch that blocks anything trying to bypass it. A menu bar icon shows whether you're anonymous, and the same app is the `anonsurf-mac` command-line tool (universal: Apple silicon and Intel, macOS 13 or later). Installing it also installs the `tor` formula.
+
+```bash
+brew install --cask massan71/tap/anonsurf-mac
+```
+
+Update with `brew upgrade --cask anonsurf-mac`. To remove it, run `sudo anonsurf-mac uninstall` first (restores network settings, removes the `_anonsurf` user and `/var/db/anonsurf-mac`), then `brew uninstall --cask anonsurf-mac`.
+
+AnonSurf is ad-hoc signed and not notarized by Apple. Like the other apps here, the cask removes the quarantine flag after installing.
+
 ## Releasing a new IsoQuik version
 
 1. Publish the release and its `IsoQuik-<version>.dmg` in the IsoQuik repository.
@@ -130,3 +142,7 @@ OmadaDock is ad-hoc signed and not notarized by Apple; like the other casks here
 ## Releasing a new OmadaDock version
 
 `scripts/release.sh` in the OmadaDock repository updates `Casks/omadadock.rb` here (version and `sha256`), commits and pushes it after publishing the GitHub release, as long as this repository is checked out next to it. To do it by hand: update `version` and `sha256` (`shasum -a 256 OmadaDock-<version>.zip`), then `brew audit --cask --online massan71/tap/omadadock && brew style massan71/tap`.
+
+## Releasing a new AnonSurf version
+
+`scripts/release.sh` in the anonsurf-mac repository updates `Casks/anonsurf-mac.rb` here (version and `sha256`), commits and pushes it after publishing the GitHub release, as long as this repository is checked out next to it. To do it by hand: update `version` and `sha256` (`shasum -a 256 AnonSurf-<version>.zip`), then `brew audit --cask --online massan71/tap/anonsurf-mac && brew style massan71/tap`.
