@@ -1,6 +1,6 @@
 cask "swarm" do
-  version "0.1.0"
-  sha256 "1d8dfb9c829f1fbc1167ed330aef072136c608b44e45075ebc47d73cbac9fe9e"
+  version "0.2.0"
+  sha256 "b6be7dd13e3735d76d5aa3e17f3c5a55ce9a0bc56ca0833b2599f5758a4b98b1"
 
   url "https://github.com/massan71/swarm/releases/download/v#{version}/Swarm-#{version}.zip"
   name "Swarm"
