@@ -73,6 +73,18 @@ Update with `brew upgrade --cask anonsurf-mac`. To remove it, run `sudo anonsurf
 
 AnonSurf is ad-hoc signed and not notarized by Apple. Like the other apps here, the cask removes the quarantine flag after installing.
 
+## Swarm
+
+[Swarm](https://github.com/massan71/swarm) is a native torrent client with libtorrent built in: one search across Internet Archive, Academic Torrents, FOSS Torrents and your Torznab indexers with live DHT swarm checks, a bundled Tor client for private search, VPN presets with a kill switch, and qBittorrent's queueing, ratio limits and resume data (Apple silicon, macOS 14 or later).
+
+```bash
+brew install --cask massan71/tap/swarm
+```
+
+Update with `brew upgrade --cask swarm`, remove with `brew uninstall --cask swarm` (`--zap` also removes the engine state, search cache and settings; indexer API keys and the VPN proxy password stay in the Keychain under "Swarm Search Source").
+
+Swarm is ad-hoc signed and not notarized by Apple; like the other casks here, it removes the quarantine flag after installing.
+
 ## Releasing a new IsoQuik version
 
 1. Publish the release and its `IsoQuik-<version>.dmg` in the IsoQuik repository.
@@ -146,3 +158,7 @@ OmadaDock is ad-hoc signed and not notarized by Apple; like the other casks here
 ## Releasing a new AnonSurf version
 
 `scripts/release.sh` in the anonsurf-mac repository updates `Casks/anonsurf-mac.rb` here (version and `sha256`), commits and pushes it after publishing the GitHub release, as long as this repository is checked out next to it. To do it by hand: update `version` and `sha256` (`shasum -a 256 AnonSurf-<version>.zip`), then `brew audit --cask --online massan71/tap/anonsurf-mac && brew style massan71/tap`.
+
+## Releasing a new Swarm version
+
+`scripts/release.sh` in the swarm repository builds `build/Swarm-<version>.zip` and prints its SHA-256. Publish it with `gh release create v<version> build/Swarm-<version>.zip`, then update `version` and `sha256` in `Casks/swarm.rb` and run `brew style massan71/tap`.
