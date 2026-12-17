@@ -161,4 +161,4 @@ OmadaDock is ad-hoc signed and not notarized by Apple; like the other casks here
 
 ## Releasing a new Swarm version
 
-`scripts/release.sh` in the swarm repository builds `build/Swarm-<version>.zip` and prints its SHA-256. Publish it with `gh release create v<version> build/Swarm-<version>.zip`, then update `version` and `sha256` in `Casks/swarm.rb` and run `brew style massan71/tap`.
+`scripts/release.sh` in the swarm repository builds and verifies the app, publishes the GitHub release and updates `Casks/swarm.rb` here (version and `sha256`), then commits and pushes it. It finds this tap next to the swarm repository, at `$HOMEBREW_TAP_DIR`, or where Homebrew keeps it. `--dry-run` shows the cask change without publishing anything.
