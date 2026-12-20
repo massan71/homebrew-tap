@@ -1,6 +1,6 @@
 cask "macscan" do
-  version "1.1.1"
-  sha256 "4cdff18ee1fef67a31141e37c69f8097205b416d2b123e6611f1078b83259644"
+  version "1.1.2"
+  sha256 "933a9b6347cdf199e9b260c5ea163e616db2d4af50e107537947d3916f21160b"
 
   url "https://github.com/massan71/MacScan/releases/download/v#{version}/MacScan-#{version}.zip"
   name "MacScan"
