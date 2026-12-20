@@ -85,17 +85,19 @@ Update with `brew upgrade --cask swarm`, remove with `brew uninstall --cask swar
 
 Swarm is ad-hoc signed and not notarized by Apple; like the other casks here, it removes the quarantine flag after installing.
 
-## MacScan
+## SuperTimor
 
-[MacScan](https://github.com/massan71/MacScan) is a free malware scanner: a `macscan` command and a menu bar app that check persistence, processes, network, privacy permissions, apps and files with heuristics, public threat feeds (CISA KEV, NVD, OSV, abuse.ch, YARA), optional AI analysis with Claude or a local Ollama model, a restorable quarantine and real-time monitoring (universal: Apple silicon and Intel, macOS 14 or later). The interface is in Italian.
+[SuperTimor](https://github.com/massan71/SuperTimor) (formerly MacScan) is a free malware scanner: a `supertimor` command and a menu bar app that check persistence, processes, network, privacy permissions, apps, downloads (disk images, archives, packages) and files with heuristics, built-in YARA rules for macOS stealers, public threat feeds (CISA KEV, NVD, OSV, abuse.ch, Elastic and Apple YARA), optional AI analysis with Claude or a local Ollama model, a restorable quarantine and real-time monitoring (universal: Apple silicon and Intel, macOS 14 or later). Installing it also installs the `yara` formula. The interface is in Italian.
 
 ```bash
-brew install --cask massan71/tap/macscan
+brew install --cask massan71/tap/supertimor
 ```
 
-The cask also links the `macscan` command. Update with `brew upgrade --cask macscan`, remove with `brew uninstall --cask macscan` (`--zap` also removes the threat cache, settings, baseline, logs, the monitor's LaunchAgent and the quarantine folder, which goes to the Trash).
+The cask also links the `supertimor` command. Update with `brew upgrade --cask supertimor`, remove with `brew uninstall --cask supertimor` (`--zap` also removes the threat cache, settings, baseline, logs, the monitor's LaunchAgent and the quarantine folder, which goes to the Trash, plus anything left by MacScan).
 
-MacScan is ad-hoc signed and not notarized by Apple; like the other casks here, it removes the quarantine flag after installing.
+The `macscan` cask was renamed to `supertimor` (`cask_renames.json`): `brew update && brew upgrade` moves an existing MacScan install over, and SuperTimor moves MacScan's settings, quarantine and monitor on first launch.
+
+SuperTimor is ad-hoc signed and not notarized by Apple; like the other casks here, it removes the quarantine flag after installing.
 
 ## Releasing a new IsoQuik version
 
@@ -175,6 +177,6 @@ OmadaDock is ad-hoc signed and not notarized by Apple; like the other casks here
 
 `scripts/release.sh` in the swarm repository builds and verifies the app, publishes the GitHub release and updates `Casks/swarm.rb` here (version and `sha256`), then commits and pushes it. It finds this tap next to the swarm repository, at `$HOMEBREW_TAP_DIR`, or where Homebrew keeps it. `--dry-run` shows the cask change without publishing anything.
 
-## Releasing a new MacScan version
+## Releasing a new SuperTimor version
 
-`scripts/release.sh <version> "<notes>"` in the MacScan repository builds the app, publishes the GitHub release, then updates `Casks/macscan.rb` here (version and `sha256`), commits and pushes it. It uses `../homebrew-tap` when this repository is checked out next to it, otherwise a temporary clone. To do it by hand: update `version` and `sha256` (`shasum -a 256 MacScan-<version>.zip`), then `brew audit --cask --online massan71/tap/macscan && brew style massan71/tap`.
+`scripts/release.sh <version> "<notes>"` in the SuperTimor repository builds the app, publishes the GitHub release, then updates `Casks/supertimor.rb` here (version and `sha256`), commits and pushes it. It uses `../homebrew-tap` when this repository is checked out next to it, otherwise a temporary clone. To do it by hand: update `version` and `sha256` (`shasum -a 256 SuperTimor-<version>.zip`), then `brew audit --cask --online massan71/tap/supertimor && brew style massan71/tap`.
