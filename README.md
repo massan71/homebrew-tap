@@ -95,7 +95,7 @@ brew install --cask massan71/tap/supertimor
 
 The cask also links the `supertimor` command. Update with `brew upgrade --cask supertimor`, remove with `brew uninstall --cask supertimor` (`--zap` also removes the threat cache, settings, baseline, logs, the monitor's LaunchAgent and the quarantine folder, which goes to the Trash, plus anything left by MacScan).
 
-The `macscan` cask was renamed to `supertimor` (`cask_renames.json`): `brew update && brew upgrade` moves an existing MacScan install over, and SuperTimor moves MacScan's settings, quarantine and monitor on first launch.
+The `macscan` cask was renamed to `supertimor` (`cask_renames.json`): `brew update && brew install --cask massan71/tap/supertimor` replaces an existing MacScan install (naming the tap trusts the renamed cask; a plain `brew upgrade` stops at Homebrew's trust check), and SuperTimor moves MacScan's settings, quarantine and monitor on first launch.
 
 SuperTimor is ad-hoc signed and not notarized by Apple; like the other casks here, it removes the quarantine flag after installing.
 
