@@ -85,6 +85,18 @@ Update with `brew upgrade --cask swarm`, remove with `brew uninstall --cask swar
 
 Swarm is ad-hoc signed and not notarized by Apple; like the other casks here, it removes the quarantine flag after installing.
 
+## MacScan
+
+[MacScan](https://github.com/massan71/MacScan) is a free malware scanner: a `macscan` command and a menu bar app that check persistence, processes, network, privacy permissions, apps and files with heuristics, public threat feeds (CISA KEV, NVD, OSV, abuse.ch, YARA), optional AI analysis with Claude or a local Ollama model, a restorable quarantine and real-time monitoring (universal: Apple silicon and Intel, macOS 14 or later). The interface is in Italian.
+
+```bash
+brew install --cask massan71/tap/macscan
+```
+
+The cask also links the `macscan` command. Update with `brew upgrade --cask macscan`, remove with `brew uninstall --cask macscan` (`--zap` also removes the threat cache, settings, baseline, logs, the monitor's LaunchAgent and the quarantine folder, which goes to the Trash).
+
+MacScan is ad-hoc signed and not notarized by Apple; like the other casks here, it removes the quarantine flag after installing.
+
 ## Releasing a new IsoQuik version
 
 1. Publish the release and its `IsoQuik-<version>.dmg` in the IsoQuik repository.
@@ -162,3 +174,7 @@ OmadaDock is ad-hoc signed and not notarized by Apple; like the other casks here
 ## Releasing a new Swarm version
 
 `scripts/release.sh` in the swarm repository builds and verifies the app, publishes the GitHub release and updates `Casks/swarm.rb` here (version and `sha256`), then commits and pushes it. It finds this tap next to the swarm repository, at `$HOMEBREW_TAP_DIR`, or where Homebrew keeps it. `--dry-run` shows the cask change without publishing anything.
+
+## Releasing a new MacScan version
+
+In the MacScan repository, run `VERSION=<version> ./scripts/build-app.sh`, publish the GitHub release `v<version>` with `build/MacScan-<version>.zip`, then update `version` and `sha256` in `Casks/macscan.rb` (the script prints the checksum) and check it: `brew audit --cask --online massan71/tap/macscan && brew style massan71/tap`.
