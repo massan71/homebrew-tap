@@ -177,4 +177,4 @@ OmadaDock is ad-hoc signed and not notarized by Apple; like the other casks here
 
 ## Releasing a new MacScan version
 
-In the MacScan repository, run `VERSION=<version> ./scripts/build-app.sh`, publish the GitHub release `v<version>` with `build/MacScan-<version>.zip`, then update `version` and `sha256` in `Casks/macscan.rb` (the script prints the checksum) and check it: `brew audit --cask --online massan71/tap/macscan && brew style massan71/tap`.
+`scripts/release.sh <version> "<notes>"` in the MacScan repository builds the app, publishes the GitHub release, then updates `Casks/macscan.rb` here (version and `sha256`), commits and pushes it. It uses `../homebrew-tap` when this repository is checked out next to it, otherwise a temporary clone. To do it by hand: update `version` and `sha256` (`shasum -a 256 MacScan-<version>.zip`), then `brew audit --cask --online massan71/tap/macscan && brew style massan71/tap`.
