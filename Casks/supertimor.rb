@@ -1,6 +1,6 @@
 cask "supertimor" do
-  version "1.3.1"
-  sha256 "5f3ca4ed40f6481f1af2fb1acb54cf47322a5cc863230216f1dbc2a7d9e50c6f"
+  version "1.4.1"
+  sha256 "068c30c80b6ea81760d54ededcbe6fbe5ca8e705908817febacf8e7eec24ede4"
 
   url "https://github.com/massan71/SuperTimor/releases/download/v#{version}/SuperTimor-#{version}.zip"
   name "SuperTimor"
