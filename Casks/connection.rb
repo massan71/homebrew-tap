@@ -1,6 +1,6 @@
 cask "connection" do
-  version "1.1"
-  sha256 "c752dc1ae389ee0548008b5c610fa97edb8635cd1b8212cb52e64cfd70683865"
+  version "1.2"
+  sha256 "c3761c33326e86c3f9281726b7ab5cc59e2e87263e58c4f59f4e53d7cfeb6344"
 
   url "https://github.com/massan71/connection/releases/download/v#{version}/Connection-#{version}.zip"
   name "Connection"
