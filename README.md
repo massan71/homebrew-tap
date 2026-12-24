@@ -180,3 +180,15 @@ OmadaDock is ad-hoc signed and not notarized by Apple; like the other casks here
 ## Releasing a new SuperTimor version
 
 `scripts/release.sh <version> "<notes>"` in the SuperTimor repository builds the app, publishes the GitHub release, then updates `Casks/supertimor.rb` here (version and `sha256`), commits and pushes it. It uses `../homebrew-tap` when this repository is checked out next to it, otherwise a temporary clone. To do it by hand: update `version` and `sha256` (`shasum -a 256 SuperTimor-<version>.zip`), then `brew audit --cask --online massan71/tap/supertimor && brew style massan71/tap`.
+
+## Connection
+
+[Connection](https://github.com/massan71/connection) transfers files between two panes over FTP, SFTP, WebDAV, S3, Azure and cloud drives, or directly between two Macs, with Rewind and encrypted Anti-Tamper folders (universal: Apple silicon and Intel, macOS 14 or later).
+
+```bash
+brew install --cask massan71/tap/connection
+```
+
+Update with `brew upgrade --cask connection`, remove with `brew uninstall --cask connection` (`--zap` also removes saved servers, settings and Rewind history; passwords and keys stay in the Keychain).
+
+Connection is ad-hoc signed and not notarized by Apple; like the other casks here, it removes the quarantine flag after installing.
