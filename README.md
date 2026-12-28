@@ -192,3 +192,19 @@ EzyOpnDock is ad-hoc signed and not notarized by Apple; like the other casks her
 ## Releasing a new EzyOpnDock version
 
 `scripts/release.sh` in the EzyOpnDock repository updates `Casks/ezyopndock.rb` here (version and `sha256`), commits and pushes it after publishing the GitHub release, as long as this repository is checked out next to it.
+
+## Luppolo
+
+[Luppolo](https://github.com/massan71/luppolo) manages Homebrew from a native window and the menu bar: full catalogue, third-party taps, updates, services, Brewfile and maintenance (Italian interface; universal: Apple silicon and Intel, macOS 15 or later).
+
+```bash
+brew install --cask massan71/tap/luppolo
+```
+
+Update with `brew upgrade --cask luppolo`, then reopen the app if it was running. Remove with `brew uninstall --cask luppolo` (`--zap` also removes its settings and the cached catalogue).
+
+Luppolo is ad-hoc signed and not notarized by Apple; like the other casks here, it removes the quarantine flag after installing.
+
+## Releasing a new Luppolo version
+
+Pushing a `v*` tag to the luppolo repository makes its CI publish the GitHub release. Then update `version` and `sha256` (`shasum -a 256 Luppolo.zip`) in `Casks/luppolo.rb` here.
