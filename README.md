@@ -192,3 +192,19 @@ brew install --cask massan71/tap/connection
 Update with `brew upgrade --cask connection`, remove with `brew uninstall --cask connection` (`--zap` also removes saved servers, settings and Rewind history; passwords and keys stay in the Keychain).
 
 Connection is ad-hoc signed and not notarized by Apple; like the other casks here, it removes the quarantine flag after installing.
+
+## EzyOpnDock
+
+[EzyOpnDock](https://github.com/massan71/EzyOpnDock) brings [EzyOpn](https://github.com/massan71/ezyopn) to the Dock and menu bar: alarms, devices, rules, filters and the state of an OPNsense home network (Italian interface; universal: Apple silicon and Intel, macOS 14 or later).
+
+```bash
+brew install --cask massan71/tap/ezyopndock
+```
+
+Update with `brew upgrade --cask ezyopndock`, remove with `brew uninstall --cask ezyopndock` (`--zap` also removes its settings; the EzyOpn password stays in the Keychain under "EzyOpnDock").
+
+EzyOpnDock is ad-hoc signed and not notarized by Apple; like the other casks here, it removes the quarantine flag after installing.
+
+## Releasing a new EzyOpnDock version
+
+`scripts/release.sh` in the EzyOpnDock repository updates `Casks/ezyopndock.rb` here (version and `sha256`), commits and pushes it after publishing the GitHub release, as long as this repository is checked out next to it.
