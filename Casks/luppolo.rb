@@ -1,6 +1,6 @@
 cask "luppolo" do
-  version "1.0.0"
-  sha256 "9d4b61acab730c9aa23c6b87eba834b41d5d8d6d40e183aee114926be7532e38"
+  version "1.0.1"
+  sha256 "27f286b1839f3431583fccbb2b50f699a3b9faf7995794ad6e0e9212180b49f7"
 
   url "https://github.com/massan71/luppolo/releases/download/v#{version}/Luppolo.zip"
   name "Luppolo"
