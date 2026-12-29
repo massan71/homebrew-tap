@@ -1,6 +1,6 @@
 cask "ezyopndock" do
-  version "1.0"
-  sha256 "3f7a3154689c3bf605c10d6c97b0b999f3a409ec048cc6598c939150478e55ff"
+  version "1.1"
+  sha256 "8da8ec49e9970b9917e649b3a632c91259aaae0189435cb41e35bad8e9aa29d1"
 
   url "https://github.com/massan71/EzyOpnDock/releases/download/v#{version}/EzyOpnDock-#{version}.zip"
   name "EzyOpnDock"
