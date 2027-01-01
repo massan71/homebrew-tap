@@ -1,6 +1,6 @@
 cask "powabar" do
-  version "0.9.1"
-  sha256 "23694a548f2751f1fa181bff9aed4a40d9ab797fd61d22e111ce5da5954c8b77"
+  version "0.10.0"
+  sha256 "3aaa24c89159838548a5263da867a83b49408b11e95ec44bf633c2ef52f26c78"
 
   url "https://github.com/massan71/PowaBar/releases/download/v#{version}/PowaBar-#{version}.zip"
   name "PowaBar"
