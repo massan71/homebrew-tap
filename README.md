@@ -208,3 +208,15 @@ Luppolo is ad-hoc signed and not notarized by Apple; like the other casks here, 
 ## Releasing a new Luppolo version
 
 Pushing a `v*` tag to the luppolo repository makes its CI publish the GitHub release. Then update `version` and `sha256` (`shasum -a 256 Luppolo.zip`) in `Casks/luppolo.rb` here.
+
+## Lo Scaricone
+
+[Lo Scaricone](https://github.com/massan71/LoScaricone) downloads files and folders from public MEGA links, with pause and resume, integrity checks, links picked up from Safari and optional SOCKS5 proxy (universal: Apple silicon and Intel, macOS 14 or later, Italian interface).
+
+```bash
+brew install --cask massan71/tap/loscaricone
+```
+
+Update with `brew upgrade --cask loscaricone`, remove with `brew uninstall --cask loscaricone` (`--zap` also removes its settings and queue; the proxy password stays in the Keychain under "Lo Scaricone VPN").
+
+Lo Scaricone is ad-hoc signed and not notarized by Apple; like the other casks here, it removes the quarantine flag after installing.
