@@ -219,4 +219,6 @@ brew install --cask massan71/tap/loscaricone
 
 Update with `brew upgrade --cask loscaricone`, remove with `brew uninstall --cask loscaricone` (`--zap` also removes its settings and queue; the proxy password stays in the Keychain under "Lo Scaricone VPN").
 
+The [update workflow](.github/workflows/loscaricone.yml) checks every hour for a new release and updates this cask by itself.
+
 Lo Scaricone is ad-hoc signed and not notarized by Apple; like the other casks here, it removes the quarantine flag after installing.

@@ -1,0 +1,30 @@
+name: Aggiorna Lo Scaricone
+
+on:
+  schedule:
+    - cron: "23 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency: tap
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - run: .github/scripts/update-cask.sh loscaricone massan71/LoScaricone LoScaricone
+        env:
+          GH_TOKEN: ${{ github.token }}
+      - name: Pubblica se è cambiato
+        run: |
+          git diff --quiet && exit 0
+          version="$(sed -n 's/^  version "\(.*\)"$/\1/p' Casks/loscaricone.rb)"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -am "Update Lo Scaricone to $version"
+          git pull --rebase
+          git push
