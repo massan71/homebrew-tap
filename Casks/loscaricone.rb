@@ -1,6 +1,6 @@
 cask "loscaricone" do
-  version "1.0.0"
-  sha256 "87ecaae9af9cb2b52863f7457d34bb880f75ddd23a7684000e6e2d4c9bf950d1"
+  version "1.1.0"
+  sha256 "d6f6386816715d9fc7edabb6b3e29efa85400959942ec30d66010272c767b013"
 
   url "https://github.com/massan71/LoScaricone/releases/download/v#{version}/LoScaricone-#{version}.zip"
   name "Lo Scaricone"
