@@ -222,3 +222,15 @@ Update with `brew upgrade --cask loscaricone`, remove with `brew uninstall --cas
 The [update workflow](.github/workflows/loscaricone.yml) checks every hour for a new release and updates this cask by itself.
 
 Lo Scaricone is ad-hoc signed and not notarized by Apple; like the other casks here, it removes the quarantine flag after installing.
+
+## Stefy
+
+[Stefy](https://github.com/massan71/Stefy) recovers appointments from Errands, the discontinued iPhone to-do app, and exports them to Calendar, Notion, Todoist and other formats (Italian interface; universal: Apple silicon and Intel, macOS 14 or later).
+
+```bash
+brew install --cask massan71/tap/stefy
+```
+
+Update with `brew upgrade --cask stefy`, remove with `brew uninstall --cask stefy` (`--zap` also removes its settings; the copies in `~/Documents/Stefy` are kept).
+
+Stefy is ad-hoc signed and not notarized by Apple; like the other casks here, it removes the quarantine flag after installing.
